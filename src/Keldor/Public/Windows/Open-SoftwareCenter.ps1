@@ -1,3 +1,4 @@
+# This appears to be a more legacy thing. Trying in the latest release of software center, it did not work
 function Open-SoftwareCenter {
     <#
 .SYNOPSIS
