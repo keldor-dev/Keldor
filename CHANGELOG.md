@@ -1,4 +1,7 @@
-Known issues:
+# Keldor changelog
+
+## Known issues
+
 1. Get-NICInfo doesn't always run.
 2. There is a Microsoft bug that prevents setting some SCHANNEL values to 0xFFFFFFFF (enabled). The known items that are used at this time are SHA and PKCS. This causes some functions to throw errors and those values have to be manually set through the user interface. Bug has existed since at least 2006. The workaround for this is to import a .reg file (which has been implemented in this module).
 3. When installing from PowerShell Gallery to the CurrentUser profile, if OneDrive redirection is in use there may be errors.
@@ -9,12 +12,10 @@ Known issues:
     Install-Module -Name Keldor -Scope CurrentUser -Force -Destination $CustomModulePath
     b. Or you can disable redirection on the Documents folder for OneDrive, I do not recommend this though.
 
-######################
-#                    #
-#     Unreleased     #
-#                    #
-######################
-Changed:
+## Unreleased
+
+### Changed
+
 1. Reset Keldor package versioning from the historical calendar-style scheme to Semantic Versioning beginning at 0.1.0.
 2. Added explicit build, release, and publish commands that keep CI/build identifiers separate from the public package version.
 3. Added the cross-platform Get-KeldorSystemInfo command family with normalized operating-system, Linux distribution,
@@ -29,58 +30,46 @@ Changed:
 7. Added the compatibility matrix, runtime migration audit, lifecycle review policy, negative runtime tests, and
    multi-platform CI strategy. The source manifest version remains unchanged until major-release preparation.
 
-######################
-#                    #
-#      2024.12       #
-#                    #
-######################
-New features and other changes:
+## 2024.12
+
+### New features and other changes
+
 1. Split over 40 commands for managing applications to another module: Keldor-AppManagement.
 2. Put all functions into individual script files in the Functions folder.
 3. Reorganized repository to better align with best practices.
 4. Added a single basic Pester test, with plans to add more.
 
-######################
-#                    #
-#      2024.11       #
-#                    #
-######################
-New features and other changes:
+## 2024.11
+
+### New features and other changes
+
 1. Removed nested modules in preparation for reorganization of module.
 2. Changed copyright information since Wandering Stag, LLC is no longer an entity.
 
-######################
-#                    #
-#      2023.12       #
-#                    #
-######################
-New features and other changes:
+## 2023.12
+
+### New features and other changes
+
 1. Changed how Edge opens.
 
-######################
-#                    #
-#      2023.10       #
-#                    #
-######################
-New features and other changes:
+## 2023.10
+
+### New features and other changes
+
 1. Added Format-IPList.
 
-######################
-#                    #
-#      2023.09       #
-#                    #
-######################
-New features and other changes:
+## 2023.09
+
+### New features and other changes
+
 1. Re-worked Get-RecentUser to not save files to any computer and to limit results of event log query more so it runs more efficiently.
 2. Added ConvertFrom-BuildNumber to convert from Microsoft build numbers to OS and version (Windows 8/Server 2012 and newer).
 3. Added support for Windows 10/11 version 23H2.
 
-######################
-#                    #
-#      2023.05       #
-#                    #
-######################
-New features and other changes:
+## 2023.05
+
+### New features and other changes
+
 1. Added function Get-NonSmartCardRequiredUser. Meant for smaller environments. Larger environments will cause timeouts.
 2. Added function Get-ADComplianceReport and associated config items.
 3. Added Keldor.code-snippets file so that Keldor specific snippets are available automatically when opening repository in VS Code.
@@ -88,23 +77,19 @@ New features and other changes:
 5. Changed files to utf8NoBOM for better interoperability. This may cause problems on older PowerShell versions. https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_character_encoding?view=powershell-5.1
 6. Corrected some characters in Get-Accelerator that got messed up after doing encoding change.
 
-######################
-#                    #
-#      2023.03       #
-#                    #
-######################
-New features and other changes:
+## 2023.03
+
+### New features and other changes
+
 1. Updated Get-UpdateHistory and Save-UpdateHistory so they now show updates that were manaully installed or installed using Install-Patches.
 2. Fixed issue with Save-UpdateHistory output and changed sorting.
 3. Changed sorting on Save-MaintenanceReport.
 4. Added functions Get-SCCMInstallStatus, Get-SCCMPendingUpdate, Install-SCCMUpdate, and Start-SCCMUpdateScan. FOR TESTING - MAY NOT FULLY WORK.
 
-######################
-#                    #
-#      2023.02       #
-#                    #
-######################
-New features and other changes:
+## 2023.02
+
+### New features and other changes
+
 1. Fixed Juneteenth dates in config file (after 2022 it was still listed as 2022.)
 2. Fixed Show-FederalHoliday so now if a year is not entered it defaults to current year. Was defaulting to year 0, which caused it to error out.
 3. Added function Test-ResponseTime.
@@ -116,12 +101,10 @@ New features and other changes:
 9. Added function Convert-Uint16ToString.
 10. Made syntax changes to align with newer methods.
 
-######################
-#                    #
-#      2022.12       #
-#                    #
-######################
-New features and other changes:
+## 2022.12
+
+### New features and other changes
+
 1. Added Merge-File alias to Join-File function based on feedback.
 2. Added function Install-VMwareTools.
 3. Added UTC date string to output of Install-Patches function (InstallRemote.ps1) so you can see when things were done.
@@ -129,29 +112,23 @@ New features and other changes:
 5. Added function Uninstall-ActivClient.
 6. Fixed an issue in InstallRemote.ps1 that caused it to always trigger an install of ActivClient - which if already installed would cause it to uninstall. Also, if the install is triggered now it stops Axway before the install and starts it after to resolve conflicts with the install.
 
-######################
-#                    #
-#      2022.11       #
-#                    #
-######################
-New features and other changes:
+## 2022.11
+
+### New features and other changes
+
 1. Added Test-MTU.
 2. Added Get-HttpHeaderSetting.
 
-######################
-#                    #
-#      2022.10       #
-#                    #
-######################
-New features and other changes:
+## 2022.10
+
+### New features and other changes
+
 1. Added support for Windows 10/11 version 22H2.
 
-######################
-#                    #
-#      2022.09       #
-#                    #
-######################
-New features and other changes:
+## 2022.09
+
+### New features and other changes
+
 1. Added check on Find-EmptyGroup, Find-HiddenGALUser, Get-FSMO, Get-LockedOutStatus, Get-NewADUser, Get-NewADGroup, Get-PrivilegedGroup, Get-ProtectedGroup, Get-ProtectedUser, Get-UserWithThumbnail, Open-ADDomainsAndTrusts, Open-ADSitesAndServices, Open-ADUsersAndComputers, Open-DHCPmgmt, Open-DNSmgmt, Open-GroupPolicyMgmt, Register-ADSIEdit, Register-Schema, Restart-ActiveDirectory, Restart-DNS, Restart-KDC, and Set-ADProfilePicture to see if Active Directory tools are installed.
 2. Changed the way the AD query in Find-EmptyGroup and Find-HiddenGALUser run so that it is faster and resolved an issue where if the SearchBase string was empty it was throwing an error.
 3. In Get-FSMO, now defaults to native PowerShell method. If ActiveDirectory module is not installed it will use the legacy netdom query. Also added -netdom switch so you can specify to use legacy method.
@@ -173,57 +150,47 @@ New features and other changes:
 19. Added function Sync-InTune with alias Sync-MEM.
 20. Added MyDocuments snippet.
 
-######################
-#                    #
-#      2022.08       #
-#                    #
-######################
-New features and other changes:
+## 2022.08
+
+### New features and other changes
+
 1. Added Uninstall-AdobeLiveCycleFormsDesigner.
 2. Added Uninstall-Axway.
 3. Added an additional uninstall method to Uninstall-TransVerse.
 4. Fixed an issue in Save-UpdateHistory where it was resulting in no data being exported.
 
-######################
-#                    #
-#      2022.07       #
-#                    #
-######################
-New features and other changes:
+## 2022.07
+
+### New features and other changes
+
 1. Added NetDiagram and RackEl to config items.
 2. Added functions Open-NetworkDiagram and Open-RackElevation.
 3. Added function Repair-DuplicateSusClientID.
 4. Added function Copy-UpdateHistory.
 5. Added remote functionality to Save-UpdateHistory.
 
-######################
-#                    #
-#      2022.06       #
-#                    #
-######################
-New features and other changes:
+## 2022.06
+
+### New features and other changes
+
 1. Added function Get-HWPerformanceScore.
 2. Added function Test-NetworkSpeed and config file items NSLocal, NSRemote, NSFileSize.
 3. Added Juneteenth to Federal Holiday list.
 4. Added function Update-ModulesFromLocalRepo and LocalPSRepo config item.
 
-######################
-#                    #
-#      2022.04       #
-#                    #
-######################
-New features and other changes:
+## 2022.04
+
+### New features and other changes
+
 1. Added function Uninstall-DamewareMiniRemoteControl.
 2. Removed Transverse from InstallRemote.ps1.
 3. Removed function Copy-Transverse and the Transverse config item.
 4. Updated the WMI query used to find the Transverse program in Uninstall-TransVerse.
 
-######################
-#                    #
-#      2022.03       #
-#                    #
-######################
-New features and other changes:
+## 2022.03
+
+### New features and other changes
+
 1. Fixed an issue that caused Get-RecentUser to not work.
 2. Added Open-HomeAssistant function and HomeAssistant config item.
 3. Added Open-LexmarkManagementConsole and Open-PrintRelease functions.
@@ -232,23 +199,19 @@ New features and other changes:
 6. Added Zoom config item and functions Copy-Zoom, Install-Zoom, and Uninstall-Zoom. Also added Zoom install to InstallRemote.ps1.
 7. Changed Uninstall functions so they don't require an object and now default to the local computer.
 
-######################
-#                    #
-#      2022.02       #
-#                    #
-######################
-New features and other changes:
+## 2022.02
+
+### New features and other changes
+
 1. Removed print driver copy and installation functions.
 2. In Set-RemediationValues added switches to SMB 1 and 2 commands to disable user prompts.
 3. Made Install-WSTools multithreaded.
 4. Added Splunk to AppNames config value.
 
-######################
-#                    #
-#      2021.12       #
-#                    #
-######################
-New features and other changes:
+## 2021.12
+
+### New features and other changes
+
 1. Added Windows Server 2022 21H2 support to Get-OperatingSystem and Get-HWInfo.
 2. Added function Restore-WindowsUpdate.
 3. Added numerous app service names to config (used in Stop-AppService.)
@@ -262,12 +225,10 @@ New features and other changes:
 11. Added function Save-HelpToFile, function Update-HelpFromFile, and HelpFolder config item.
 12. Updated Get-FileMetaData so that you can specify a particular file and not just a folder. Due to the nature of the command, the more items in a folder the longer it will take even if specifying a file.
 
-######################
-#                    #
-#      2021.11       #
-#                    #
-######################
-New features and other changes:
+## 2021.11
+
+### New features and other changes
+
 1. Added VSCodeSettingsPath config item and function Copy-VSCodeSettingsToProfile.
 2. In Keldor Tray App, moved VS Code items to their own menu, changed some wording, and added some functionality.
 3. Changed config file versioning to Year.Month.Revision.
@@ -280,12 +241,10 @@ New features and other changes:
 10. Cleaned up unnecessary text in some snippets.
 11. Added IsNullOrWhiteSpace snippet.
 
-######################
-#                    #
-#      2021.10       #
-#                    #
-######################
-New features and other changes:
+## 2021.10
+
+### New features and other changes
+
 1. Added message to Set-Preferences about needing to log off then back in.
 2. Added MECM config file item.
 3. Added function Install-MECM.
@@ -316,12 +275,10 @@ New features and other changes:
 28. Added function Start-WSToolsGUI.
 29. Added function Update-McAfeeSecurity.
 
-######################
-#                    #
-#       2021.8       #
-#                    #
-######################
-New features and other changes:
+## 2021.8
+
+### New features and other changes
+
 1. Added OneDrive config item and bumped config version.
 2. Added function Copy-OneDrive.
 3. Added Resources folder in module folder.
@@ -343,12 +300,10 @@ New features and other changes:
 19. Added function Remove-OldPowerShellModule.
 20. Added config item OldPSModule.
 
-######################
-#                    #
-#       2021.7       #
-#                    #
-######################
-New features and other changes:
+## 2021.7
+
+### New features and other changes
+
 1. Fixed software version update file comparison to installed program version failing due to number from software version file being seen as a string instead of an integer.
 2. Removed some excess notifications from InstallRemote.ps1 and also disabled "skipping" notifications so now you should only see when things are installing.
 3. Added Send-ToastNotification to InstallRemote.ps1.
@@ -377,12 +332,10 @@ New features and other changes:
 26. Added function Install-SQLServerManagementStudio (aka Install-SSMS.)
 27. Added a simplistic install for SQL Server Management Studio to InstallRemote.ps1.
 
-######################
-#                    #
-#       2021.6       #
-#                    #
-######################
-New features and other changes:
+## 2021.6
+
+### New features and other changes
+
 1. Added some checks in InstallRemote.ps1 so if there are no Windows/Office updates, it skips those actions.
 2. Changed versioning scheme. Will be using YYYY.MM.vv from now on. Where YYYY is year, MM is month, and vv is revision for that month.
 3. Added NetBanner install using newer version checking code to InstallRemote.ps1.
@@ -410,12 +363,10 @@ New features and other changes:
 25. Fixed issue in Get-USBStorageDevices was not always correctly showing the MAC address. Limited to showing MACs on domain connected networks now in order to show up correctly on those networks.
 26. Added try/catch text to several installs in InstallRemote.ps1 to resolve install issues when a program isn't already installed.
 
-######################
-#                    #
-#      v1.3.0.6      #
-#     June 2021      #
-######################
-New features and other changes:
+## v1.3.0.6 — June 2021
+
+### New features and other changes
+
 1. Added function Convert-DatesToDays. Ex: Convert-DatesToDays 20210603 20210605 will return a value of 2.
 2. Re-arranged some settings in config and updated wording on some things.
 3. Changed default value of SCOffload to $true in config.
@@ -429,12 +380,10 @@ New features and other changes:
 11. Changed ActivClient install in InstallRemote.ps1 to only check 3 levels (vx.x.x) instead of 4 levels (vx.x.x.x.)
 12. Changed 90meter install in InstallRemote.ps1 to newer version checking code.
 
-######################
-#                    #
-#      v1.3.0.5      #
-#      May 2021      #
-######################
-New features and other changes:
+## v1.3.0.5 — May 2021
+
+### New features and other changes
+
 1. Added Update-VisioStencils function. Added Stencils config item.
 2. Added Open-VisualStudioCodeSettings (aka Open-VSCodeSettings) function.
 3. Added Windows 10 21H1 support to Get-HWInfo and Get-OperatingSystem.
@@ -443,12 +392,10 @@ New features and other changes:
 6. Changed ActivClient install to use newer version checking code.
 7. Added Edge config file item and bumped version. Then added Copy-Edge function.
 
-######################
-#                    #
-#      v1.3.0.4      #
-#      May 2021      #
-######################
-New features and other changes:
+## v1.3.0.4 — May 2021
+
+### New features and other changes
+
 1. Added Disable-TLS1.0, Enable-TLS1.0, Disable-TLS1.1, Enable-TLS1.1, Disable-TLS1.2, and Enable-TLS1.2 functions. #DevSkim: ignore DS169125,DS440000
 2. Corrected some issues in Set-RemediationValues.
 3. Fixed an issue in Set-FeatureSettingsOverride.
@@ -457,12 +404,10 @@ New features and other changes:
 Removed items:
 1. Set-SCHANNELsettings. Use Set-RemediationValues instead. Until config file values are used it's to cumbersome to maintain all the settings in two locations.
 
-######################
-#                    #
-#      v1.3.0.3      #
-#     April 2021     #
-######################
-New features and other changes:
+## v1.3.0.3 — April 2021
+
+### New features and other changes
+
 1. Added Convert-DaysToWorkDay. Takes into account weekends and US Federal Holidays ranging from 2018 to 2030. Can specify date to start from.
 2. Fixed errors when a program is not already installed in InstallRemote.ps1.
 3. Converted Chrome, Firefox, and Java in InstallRemote.ps1 to the newer version checking code and removed the uninstall portion of the code that caused Chrome to not always install after.
@@ -472,12 +417,10 @@ New features and other changes:
 7. Added JRSS (Cisco AnyConnect) to config file.
 8. Added ESS and Get-ESSInfo aliases to Get-ENSStatus.
 
-######################
-#                    #
-#      v1.3.0.2      #
-#    February 2021   #
-######################
-New features and other changes:
+## v1.3.0.2 — February 2021
+
+### New features and other changes
+
 1. Reordered several functions to be more alphabetical.
 2. Added Disable-RDP.
 3. Added admin check to Enable-RDP.
@@ -489,27 +432,25 @@ Removed items:
 2. Removed Get-SysInternals since it downloads files. Will re-write at a later time to only copy/install from local source.
 3. Removed New-WMIFilter alias from Import-MOF as while it does create new WMI filters, it requires you to have an existing .mof file.
 
-######################
-#                    #
-#      v1.3.0.1      #
-#    January 2021    #
-######################
-New features and other changes:
+## v1.3.0.1 — January 2021
+
+### New features and other changes
+
 1. Changed Connect-RDP so that if it is blank, it just opens a new Remote Desktop window.
 2. Added Uninstall-WinRAR and Uninstall-WinZip.
 3. Added more detailed version checking to 6 programs in InstallRemote.ps1.
 4. Removed 130+ PSScriptAnalyzer issues.
 
 
-######################
-#                    #
-#       v1.3.0       #
-#    January 2021    #
-######################
-Bug fixes:
+## v1.3.0 — January 2021
+
+### Bug fixes
+
 1. Fixed issues with variables in Test-EmailRelay conflicting with built-in variables in newer versions of PowerShell.
 
-New features and other changes:
+
+### New features and other changes
+
 1. Added Get-DirectoryStats.
 2. Updated Get-USBStorageDevices to show historically connected devices also reformatted output.
 3. Cleaned up some unnecessary/excessive code.
@@ -574,16 +515,16 @@ Removed items:
 5. Add-CreatedPriorTo2017 and Add-Link. These are no longer needed since moving to Visual Studio Code for editing.
 6. Removed/commented out Copy-Flash function, install references, and config setting.
 
-######################
-#                    #
-#      v1.2.2        #
-#    June 2020       #
-######################
-Bug fixes:
+## v1.2.2 — June 2020
+
+### Bug fixes
+
 1. Fixed issue with Install-Patches using an incorrect file path.
 2. Changed the InstallRemote.ps1 Windows and Office cab file install so that it doesn't automatically restart computers.
 
-New features and other changes:
+
+### New features and other changes
+
 1. Added Save-UpdateHistory.
 2. Added Save-MaintenanceReport.
 3. Added $UHpath to config file for setting path on Save-UpdateHistory and Save-MaintenanceReport. Bumped config file to version 1.0.3.
@@ -592,18 +533,18 @@ New features and other changes:
 6. Added AppRepo to config file.
 7. Changed Get-UpTime to also show total hours up, days, hours, minutes, and seconds.
 
-######################
-#                    #
-#      v1.2.1        #
-#     May 2020       #
-######################
-Bug fixes:
+## v1.2.1 — May 2020
+
+### Bug fixes
+
 1. Cleared a lot of issues relating to syntax of commands, $null syntax, as well as the way variables are cleared in some functions.
 2. Fixed issues with Get-OperatingSystem displaying the OS twice for remote computers. Also fixed issue with
     Windows 10 v1909 not displaying properly in some instances.
 3. Fixed a variable name in Get-ENSStatus that was causing issues getting the status of remote computers.
 
-New features and other changes:
+
+### New features and other changes
+
 1. Copy-PowerShellJSON: copies the powershell.json file from %ModulePath% to %AppData%\Roaming\Code\User\Snippets for the currently logged on user
     allowing them to easily setup the Visual Studio Code Snippets.
 2. Added the README markdown file.
@@ -637,9 +578,5 @@ New features and other changes:
 25. Changed Get-ComputerWMIClasses to Get-WMIClasses and Get-ComputerWMINamespaces to Get-WMINameSpaces.
 26. Added Get-UpdateHistory which will get the update history of the local computer, defaults to 7 days back and newer.
 
-######################
-#                    #
-#      v1.2.0        #
-#    March 2020      #
-######################
+## v1.2.0 — March 2020
 After over 10 years of development and being used by several organizations it is finally being released to the Public.
