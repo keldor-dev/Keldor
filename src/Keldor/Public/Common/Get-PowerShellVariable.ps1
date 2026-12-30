@@ -34,8 +34,11 @@ function Get-PowerShellVariable {
         [string[]]$Name
     )
 
-    $variables = Get-ChildItem Env: | Add-Member -MemberType NoteProperty -Name "VariableType" -Value "`$env:" -PassThru
-    $variables += Get-Variable | Add-Member -MemberType NoteProperty -Name "VariableType" -Value "PowerShell" -PassThru
+    # Create output rows rather than adding members to objects owned by the providers.
+    $variables = @(
+        Get-ChildItem Env: | Select-Object @{ Name = 'VariableType'; Expression = { '$env:' } }, Name, Value
+        Get-Variable | Select-Object @{ Name = 'VariableType'; Expression = { 'PowerShell' } }, Name, Value
+    )
 
     if (!([string]::IsNullOrWhiteSpace($Name))) {
         $filtered = foreach ($obj in $Name) {
